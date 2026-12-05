@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slot Time Table - {{ student_name }}</title>
+</head>
+<body>
+
+  <!-- College logo: timetable/static/timetable/college_logo.jpeg -->
+  <p>
+    <img src="{% static 'timetable/college_logo.jpeg' %}" alt="Saveetha Engineering College" width="500">
+  </p>
+
+  <h3>SLOT TIME TABLE - {{ student_name }} ({{ register_number }})</h3>
+
+  <table border="2" cellpadding="8" cellspacing="2" bgcolor="cyan" align="left">
+    <tr bgcolor="yellow">
+      <th>Day/Time</th>
+      {% for day in days %}
+        <th>{{ day }}</th>
+      {% endfor %}
+    </tr>
+    {% for time, cells in rows %}
+    <tr align="center">
+      <th bgcolor="yellow">{{ time }}</th>
+      {% for text, span in cells %}
+        <td colspan="{{ span }}">{{ text }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+
+  <br clear="all"><br>
+
+  <table border="1" cellpadding="8" cellspacing="2">
+    <tr>
+      <th>S. No.</th>
+      <th>Subject Code</th>
+      <th>Subject Name</th>
+    </tr>
+    {% for sno, code, name in subjects %}
+    <tr>
+      <td align="center">{{ sno }}.</td>
+      <td>{{ code }}</td>
+      <td>{{ name }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+</body>
+</html>
